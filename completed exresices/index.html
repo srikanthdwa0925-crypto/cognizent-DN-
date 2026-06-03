@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+
+  <!-- Google Font (CSS3 Req #5) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+
+  <!-- Internal style (CSS3 Req #1) — body background and welcomeBanner -->
+  <style>
+    body {
+      background-color: #f5f0e8;
+    }
+
+    /* Welcome banner blue background (HTML5 Req #3) */
+    #welcomeBanner {
+      background-color: #1a4a8a;
+      color: #ffffff;
+      padding: 24px 32px;
+      border-radius: 6px;
+      margin-bottom: 32px;
+    }
+  </style>
+  <style>
+/* ============================================================
+   styles.css — Local Community Event Portal
+   External stylesheet (CSS3 Req #1)
+   /* DevTools: Use Device Toolbar (Ctrl+Shift+M) to test responsive layouts */
+   /* DevTools: Inspect styles panel to verify selectors and computed values */
+   /* DevTools: Network tab to confirm stylesheet loads with 200 status */
+   ============================================================ */
+
+/* ============================================================
+   Universal selector (CSS3 Req #3)
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Body & Background (CSS3 Req #4)
+   Background image with fallback color, Google Font
+   ============================================================ */
+/* Body styles */
+body {
+  /* Fallback background color (HEX) */
+  background-color: #f5f0e8;
+  /* Background image (CSS3 Req #4) */
+  background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+  font-family: 'Source Sans 3', sans-serif; /* Google Font (CSS3 Req #5) */
+  font-size: 16px;
+  line-height: 1.7;
+  color: #2c2c2c;
+}
+
+/* ============================================================
+   Typography (CSS3 Req #5)
+   ============================================================ */
+/* Heading typography */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-transform: none;
+}
+
+/* Element selector h2 (CSS3 Req #3) */
+h2 {
+  font-size: 1.7rem;
+  font-style: normal;
+  font-weight: 700;
+  margin-bottom: 16px;
+  /* Linear gradient section headers (CSS3 Req #4) */
+  background: linear-gradient(90deg, #1a4a8a 0%, #3a7bd5 100%);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+/* Grouping selector h3, p (CSS3 Req #3) */
+h3, p {
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   Layout wrapper
+   ============================================================ */
+/* Main content wrapper */
+header, main, footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   Navigation (CSS3 Req #6)
+   ============================================================ */
+/* Header styles */
+header {
+  background-color: #1a4a8a;
+  max-width: 100%;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Navigation inner */
+header nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Remove bullets from nav menu (CSS3 Req #6) */
+nav ul {
+  list-style-type: none;
+  list-style-position: inside;
+  display: flex;
+  gap: 8px;
+  padding: 12px 0;
+  margin: 0;
+}
+
+/* Nav link padding and margin (CSS3 Req #6) */
+nav ul li {
+  padding: 4px 8px;
+  margin: 0 4px;
+}
+
+/* Link styling — :link (CSS3 Req #6) */
+nav a:link {
+  color: #d4e8ff;
+  text-decoration: none;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* :visited (CSS3 Req #6) */
+nav a:visited {
+  color: #b0cfff;
+}
+
+/* :hover (CSS3 Req #6) */
+nav a:hover {
+  background-color: rgba(255,255,255,0.15);
+  color: #ffffff;
+}
+
+/* :active (CSS3 Req #6) */
+nav a:active {
+  background-color: rgba(255,255,255,0.3);
+  color: #ffffff;
+}
+
+/* ============================================================
+   Welcome Banner (HTML5 Req #3)
+   ============================================================ */
+/* Welcome section */
+#welcomeBanner {
+  margin: 32px 0;
+}
+
+/* ID selector #mainHeader (CSS3 Req #3) */
+#mainHeader {
+  font-size: 2.2rem;
+  color: #ffffff;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 10px;
+}
+
+/* Class selector .highlight (CSS3 Req #3) */
+.highlight {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+/* Section spacing */
+section {
+  margin: 40px 0;
+}
+
+/* ============================================================
+   Table Styling (CSS3 Req #7)
+   ============================================================ */
+/* Table styles */
+table {
+  width: 100%;
+  border-collapse: collapse; /* CSS3 Req #7 */
+  margin-bottom: 24px;
+  background-color: #ffffff;
+}
+
+/* Table header cells */
+th {
+  background-color: #1a4a8a;
+  color: #ffffff;
+  padding: 12px 16px;
+  text-align: center; /* CSS3 Req #7 */
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid #1a4a8a;
+}
+
+/* Table data cells */
+td {
+  padding: 14px 16px; /* CSS3 Req #7 */
+  text-align: center; /* CSS3 Req #7 */
+  border: 1px solid #d0cfc8; /* CSS3 Req #7 */
+  vertical-align: top;
+}
+
+/* nth-child even rows (CSS3 Req #7) */
+tbody tr:nth-child(even) {
+  background-color: rgba(26, 74, 138, 0.05);
+}
+
+/* ============================================================
+   Gallery Images (HTML5 Req #4)
+   ============================================================ */
+/* Gallery image borders */
+.gallery-img {
+  border: 3px solid #1a4a8a;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 200px;
+  height: 150px;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.2s;
+}
+
+.gallery-img:hover {
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   Event Card — Box Model (CSS3 Req #8)
+   Class selector .eventCard (CSS3 Req #3)
+   ============================================================ */
+/* Event card box model */
+.eventCard {
+  border: 2px solid #1a4a8a; /* CSS3 Req #8 */
+  padding: 28px 32px;        /* CSS3 Req #8 */
+  margin: 20px 0;            /* CSS3 Req #8 */
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(26, 74, 138, 0.08);
+}
+
+/* ============================================================
+   Form Styling (HTML5 Req #5)
+   ============================================================ */
+/* Form group spacing */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Form labels */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #1a4a8a;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Form inputs, selects, textareas */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #b0c4de;
+  border-radius: 4px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  color: #2c2c2c;
+  background-color: #f9f9f9;
+  transition: border-color 0.2s, outline 0.2s;
+}
+
+/* Outline for selected form fields (CSS3 Req #8) */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(26, 74, 138, 0.4);
+  border-color: #1a4a8a;
+  background-color: #fff;
+}
+
+/* Form buttons */
+button {
+  background-color: #1a4a8a;
+  color: #ffffff;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 12px;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #2460b0;
+}
+
+/* Output element */
+output {
+  display: block;
+  margin: 14px 0;
+  font-weight: 600;
+  font-size: 1rem;
+  min-height: 1.4em;
+}
+
+/* Event fee display */
+.fee-display {
+  color: #1a4a8a;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: -10px;
+  margin-bottom: 12px;
+}
+
+/* Character count small text */
+small {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+/* ============================================================
+   Visibility examples (CSS3 Req #8)
+   ============================================================ */
+/* visibility: hidden — takes up space but invisible */
+.hidden-example {
+  visibility: hidden;
+}
+
+/* display: none — removed from layout flow */
+.none-example {
+  display: none;
+}
+
+/* ============================================================
+   Video Section
+   ============================================================ */
+/* Video section styles */
+#video-section video {
+  display: block;
+  border: 3px solid #1a4a8a;
+  border-radius: 6px;
+  margin: 16px 0;
+  max-width: 100%;
+}
+
+#videoStatus {
+  color: #2460b0;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ============================================================
+   Geolocation Section
+   ============================================================ */
+/* Geo section styles */
+#geo-section {
+  background-color: rgba(26, 74, 138, 0.05);
+  border: 1px solid #b0c4de;
+  padding: 24px;
+  border-radius: 6px;
+}
+
+#geoResult {
+  margin-top: 14px;
+  font-weight: 600;
+  color: #1a4a8a;
+  /* RGBA color (CSS3 Req #4) */
+  background-color: rgba(26, 74, 138, 0.08);
+  padding: 10px 16px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ============================================================
+   Multi-Column News Article (CSS3 Req #9)
+   ============================================================ */
+/* News columns */
+.news-columns {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid gray;
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 6px;
+  border: 1px solid #d0cfc8;
+}
+
+.news-columns p {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+/* Footer styles */
+footer {
+  background-color: #1a4a8a;
+  color: #d4e8ff;
+  max-width: 100%;
+  padding: 32px 24px;
+  margin-top: 60px;
+  text-align: center;
+}
+
+footer h3 {
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+footer p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+footer ul {
+  list-style-type: none;
+  list-style-position: inside;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px 0;
+  margin-bottom: 10px;
+}
+
+/* Footer link :link */
+footer a:link {
+  color: #d4e8ff;
+  text-decoration: none;
+}
+
+/* Footer link :visited */
+footer a:visited {
+  color: #b0cfff;
+}
+
+/* Footer link :hover */
+footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Footer link :active */
+footer a:active {
+  color: #ffdd88;
+}
+
+/* ============================================================
+   Responsive Web Design (CSS3 Req #10)
+   /* DevTools: Use Device Toolbar to test at 360px, 414px widths */
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* Stack navigation vertically */
+  nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  nav ul li {
+    margin: 2px 0;
+  }
+
+  /* Reduce font sizes */
+  body {
+    font-size: 14px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  #mainHeader {
+    font-size: 1.6rem;
+  }
+
+  /* Reduce image sizes */
+  .gallery-img {
+    max-width: 100%;
+    height: 110px;
+  }
+
+  /* Use % widths for responsiveness */
+  .eventCard {
+    padding: 16px;
+    width: 100%;
+  }
+
+  /* vw/vh usage */
+  #video-section video {
+    width: 90vw;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  /* Single column news on mobile */
+  .news-columns {
+    column-count: 1;
+  }
+
+  /* Full width buttons */
+  button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+
+  /* Sections use percentage padding */
+  section {
+    padding: 0 2%;
+    margin: 24px 0;
+  }
+
+  /* vh usage — ensure geo section fits small screens */
+  #geo-section {
+    min-height: 20vh;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Navigation ==================== -->
+  <header>
+    <nav id="home">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="help.html" target="_blank">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== Main ==================== -->
+  <main>
+
+    <!-- Welcome Banner (HTML5 Req #3) -->
+    <div id="welcomeBanner">
+      <h1 id="mainHeader" class="highlight">Welcome to the Community Event Portal</h1>
+      <p>
+        Join us for exciting local events!
+        <!-- Inline styling: red + bold (HTML5 Req #3) -->
+        <span style="color: red; font-weight: bold;" class="highlight">
+          Special Offer: Free entry for first-time attendees!
+        </span>
+      </p>
+    </div>
+
+    <!-- One heading with inline red color (CSS3 Req #1) -->
+    <h2 style="color: red;">Community Highlights</h2>
+
+    <!-- ==================== Image Gallery Table (HTML5 Req #4) ==================== -->
+    <section id="events">
+      <h2>Upcoming Community Events</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Arts &amp; Culture</th>
+            <th>Sports &amp; Fitness</th>
+            <th>Food &amp; Market</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Row 1 -->
+          <tr>
+            <td>
+              <img src="https://placehold.co/200x150?text=Art+Fair"
+                   alt="Community Art Fair" title="Community Art Fair"
+                   class="gallery-img" ondblclick="enlargeImage(this)">
+              <p>Annual Art Fair – June 10</p>
+            </td>
+            <td>
+              <img src="https://placehold.co/200x150?text=Marathon"
+                   alt="City Marathon" title="City Marathon"
+                   class="gallery-img" ondblclick="enlargeImage(this)">
+              <p>City Marathon – June 15</p>
+            </td>
+            <td>
+              <img src="https://placehold.co/200x150?text=Farmers+Market"
+                   alt="Farmers Market" title="Weekly Farmers Market"
+                   class="gallery-img" ondblclick="enlargeImage(this)">
+              <p>Farmers Market – Every Saturday</p>
+            </td>
+          </tr>
+          <!-- Row 2 -->
+          <tr>
+            <td>
+              <img src="https://placehold.co/200x150?text=Music+Fest"
+                   alt="Music Festival" title="Summer Music Festival"
+                   class="gallery-img" ondblclick="enlargeImage(this)">
+              <p>Music Festival – July 4</p>
+            </td>
+            <td>
+              <img src="https://placehold.co/200x150?text=Yoga+Day"
+                   alt="Outdoor Yoga Day" title="Community Yoga Day"
+                   class="gallery-img" ondblclick="enlargeImage(this)">
+              <p>Outdoor Yoga – July 10</p>
+            </td>
+            <td>
+              <img src="https://placehold.co/200x150?text=Food+Fest"
+                   alt="Food Festival" title="International Food Festival"
+                   class="gallery-img" ondblclick="enlargeImage(this)">
+              <p>Food Festival – July 20</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== Event Registration Form (HTML5 Req #5, #6, #7, #8) ==================== -->
+    <section id="contact">
+      <h2>Event Registration</h2>
+
+      <div class="eventCard">
+        <form id="registrationForm" novalidate>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name"
+                   required autofocus>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email"
+                   required>
+          </div>
+
+          <!-- Date -->
+          <div class="form-group">
+            <label for="eventDate">Preferred Date</label>
+            <input type="date" id="eventDate" name="eventDate" required>
+          </div>
+
+          <!-- Phone (for onblur validation, HTML5 Req #6) -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone"
+                   placeholder="10-digit phone number"
+                   onblur="validatePhone(this)">
+          </div>
+
+          <!-- Event Type select (HTML5 Req #5, #6, #8) -->
+          <div class="form-group">
+            <label for="eventType">Event Type</label>
+            <select id="eventType" name="eventType" required
+                    onchange="showEventFee(this)">
+              <option value="">-- Select Event --</option>
+              <option value="art">Arts &amp; Culture</option>
+              <option value="sports">Sports &amp; Fitness</option>
+              <option value="food">Food &amp; Market</option>
+              <option value="music">Music Festival</option>
+            </select>
+          </div>
+
+          <!-- Event fee display (HTML5 Req #6) -->
+          <p id="eventFeeDisplay" class="fee-display"></p>
+
+          <!-- Message textarea with key event (HTML5 Req #5, #6) -->
+          <div class="form-group">
+            <label for="message">Message / Special Requests</label>
+            <textarea id="message" name="message"
+                      placeholder="Any special requests or comments?"
+                      rows="4"
+                      onkeyup="countChars(this)"></textarea>
+            <small id="charCount">0 characters typed</small>
+          </div>
+
+          <!-- Feedback textarea (HTML5 Req #6) -->
+          <div class="form-group">
+            <label for="feedback">Event Feedback</label>
+            <textarea id="feedback" name="feedback"
+                      placeholder="Share your feedback..."
+                      rows="3"
+                      onkeyup="countFeedbackChars(this)"></textarea>
+            <small id="feedbackCharCount">0 characters typed</small>
+          </div>
+
+          <!-- Output element (HTML5 Req #5) -->
+          <output id="formOutput" for="registrationForm"></output>
+
+          <!-- Submit button (HTML5 Req #6) -->
+          <button type="button" id="submitBtn"
+                  onclick="handleSubmit()">Register Now</button>
+
+          <!-- Clear Preferences button (HTML5 Req #8) -->
+          <button type="button" id="clearPrefsBtn"
+                  onclick="clearPreferences()">Clear Preferences</button>
+
+        </form>
+      </div>
+
+      <!-- Visibility examples (CSS3 Req #8) -->
+      <!-- visibility: hidden example — element takes up space but is invisible -->
+      <p class="hidden-example">This text is hidden with visibility:hidden</p>
+      <!-- display: none example — element is removed from layout -->
+      <p class="none-example">This text is hidden with display:none</p>
+
+    </section>
+
+    <!-- ==================== Video Invite (HTML5 Req #7) ==================== -->
+    <section id="video-section">
+      <h2>Event Video Invite</h2>
+      <video id="eventVideo" controls width="480"
+             oncanplay="videoReady()">
+        <source src="event-invite.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <p id="videoStatus"></p>
+    </section>
+
+    <!-- ==================== Geolocation (HTML5 Req #9) ==================== -->
+    <section id="geo-section">
+      <h2>Find Nearby Events</h2>
+      <button type="button" id="geoBtn" onclick="findNearbyEvents()">
+        Find Nearby Events
+      </button>
+      <p id="geoResult"></p>
+    </section>
+
+    <!-- ==================== News Article — Multi-column (CSS3 Req #9) ==================== -->
+    <section id="news-section">
+      <h2>Community News</h2>
+      <div class="news-columns">
+        <p>
+          The annual summer festival is just around the corner, and the planning committee
+          has been hard at work organizing a spectacular lineup of performances, activities,
+          and community booths. This year promises record attendance as three new events
+          have been added to the schedule.
+        </p>
+        <p>
+          Volunteers are still needed for the food court and children's activity areas.
+          If you are interested in contributing, please fill out the registration form
+          above and select "Food &amp; Market" as your event type. All volunteers receive
+          complimentary admission and a commemorative t-shirt.
+        </p>
+        <p>
+          Local businesses are invited to set up display booths and sponsor specific
+          event stages. Sponsorship packages start at a very affordable rate and include
+          prominent logo placement on all printed materials and social media promotions
+          leading up to the event weekend.
+        </p>
+        <p>
+          Transportation arrangements have been coordinated with the city transit authority.
+          Shuttle services will run every 20 minutes from the central bus station to the
+          event grounds throughout the day and into the evening on all three festival days.
+        </p>
+      </div>
+    </section>
+
+    <!-- Enlarged image overlay (for ondblclick, HTML5 Req #6) -->
+    <div id="imageOverlay" onclick="closeOverlay()"
+         style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh;
+                background:rgba(0,0,0,0.8); z-index:1000; text-align:center; padding-top:10vh;">
+      <img id="enlargedImg" src="" alt="Enlarged view"
+           style="max-width:80vw; max-height:80vh; border:4px solid white;">
+    </div>
+
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer>
+    <h3>Community Event Portal</h3>
+    <p>Contact us at <a href="mailto:info@communityevents.local">info@communityevents.local</a></p>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p>&copy; 2024 Local Community Portal. All rights reserved.</p>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    // ---- Breakpoint: onblur phone validation (HTML5 Req #6) ----
+    function validatePhone(input) {
+      console.log("validatePhone called, value:", input.value); // DevTools log
+      const phoneRegex = /^\d{10}$/;
+      if (input.value && !phoneRegex.test(input.value)) {
+        alert("Please enter a valid 10-digit phone number.");
+        input.focus();
+      }
+    }
+
+    // ---- Breakpoint: onchange dropdown fee display (HTML5 Req #6) ----
+    function showEventFee(select) {
+      console.log("showEventFee called, selected:", select.value); // DevTools log
+      const fees = {
+        art: "$10",
+        sports: "$15",
+        food: "Free",
+        music: "$25"
+      };
+      const display = document.getElementById("eventFeeDisplay");
+      display.textContent = select.value
+        ? "Event Fee: " + (fees[select.value] || "N/A")
+        : "";
+
+      // Save to localStorage (HTML5 Req #8)
+      if (select.value) {
+        localStorage.setItem("selectedEventType", select.value);
+        console.log("Saved to localStorage:", select.value); // DevTools log
+      }
+    }
+
+    // ---- Breakpoint: onclick submit confirmation (HTML5 Req #6) ----
+    function handleSubmit() {
+      console.log("handleSubmit called"); // DevTools log
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const output = document.getElementById("formOutput");
+      if (!name || !email) {
+        output.textContent = "Please fill in all required fields.";
+        output.style.color = "red";
+      } else {
+        output.textContent = "Thank you, " + name + "! Your registration has been received.";
+        output.style.color = "green";
+      }
+    }
+
+    // ---- Breakpoint: ondblclick image enlarge (HTML5 Req #6) ----
+    function enlargeImage(img) {
+      console.log("enlargeImage called:", img.src); // DevTools log
+      document.getElementById("enlargedImg").src = img.src;
+      document.getElementById("imageOverlay").style.display = "block";
+    }
+
+    function closeOverlay() {
+      document.getElementById("imageOverlay").style.display = "none";
+    }
+
+    // ---- Breakpoint: key event character counter (HTML5 Req #6) ----
+    function countChars(textarea) {
+      document.getElementById("charCount").textContent =
+        textarea.value.length + " characters typed";
+    }
+
+    function countFeedbackChars(textarea) {
+      document.getElementById("feedbackCharCount").textContent =
+        textarea.value.length + " characters typed";
+    }
+
+    // ---- Breakpoint: oncanplay video (HTML5 Req #7) ----
+    function videoReady() {
+      console.log("Video is ready to play"); // DevTools log
+      document.getElementById("videoStatus").textContent = "Video ready to play";
+    }
+
+    // ---- onbeforeunload warning (HTML5 Req #7) ----
+    window.onbeforeunload = function (e) {
+      const name = document.getElementById("name").value;
+      if (name) {
+        const msg = "You have an unfinished registration. Are you sure you want to leave?";
+        e.returnValue = msg;
+        return msg;
+      }
+    };
+
+    // ---- Breakpoint: Load localStorage preference on reload (HTML5 Req #8) ----
+    window.onload = function () {
+      console.log("Page loaded, restoring preferences"); // DevTools log
+      const saved = localStorage.getItem("selectedEventType");
+      if (saved) {
+        const select = document.getElementById("eventType");
+        select.value = saved;
+        showEventFee(select);
+        console.log("Restored event type from localStorage:", saved); // DevTools log
+      }
+    };
+
+    // ---- Breakpoint: Clear localStorage and sessionStorage (HTML5 Req #8) ----
+    function clearPreferences() {
+      console.log("Clearing localStorage and sessionStorage"); // DevTools log
+      localStorage.clear();
+      sessionStorage.clear();
+      document.getElementById("eventType").value = "";
+      document.getElementById("eventFeeDisplay").textContent = "";
+      alert("Preferences cleared.");
+    }
+
+    // ---- Breakpoint: Geolocation (HTML5 Req #9) ----
+    function findNearbyEvents() {
+      console.log("findNearbyEvents called"); // DevTools log
+      const resultEl = document.getElementById("geoResult");
+      if (!navigator.geolocation) {
+        resultEl.textContent = "Geolocation is not supported by your browser.";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          // Breakpoint: success callback
+          console.log("Geolocation success:", position.coords); // DevTools log
+          resultEl.textContent =
+            "Latitude: " + position.coords.latitude.toFixed(5) +
+            " | Longitude: " + position.coords.longitude.toFixed(5);
+        },
+        function (error) {
+          // Breakpoint: error handling
+          console.log("Geolocation error:", error.code, error.message); // DevTools log
+          if (error.code === error.PERMISSION_DENIED) {
+            resultEl.textContent = "Location access denied. Please allow location permission.";
+          } else if (error.code === error.TIMEOUT) {
+            resultEl.textContent = "Request timed out. Please try again.";
+          } else {
+            resultEl.textContent = "Unable to retrieve location.";
+          }
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 8000
+        }
+      );
+    }
+  </script>
+
+</body>
+</html>
